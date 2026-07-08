@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>전북특별자치도교육청 복무 문의</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --soft: #f7f9fb;
+      --text: #182230;
+      --muted: #667085;
+      --line: #d7dee8;
+      --navy: #12324f;
+      --navy-2: #1f4d75;
+      --green: #0b6f5c;
+      --green-soft: #e8f5f1;
+      --blue-soft: #edf4ff;
+      --amber-soft: #fff6df;
+      --danger: #b42318;
+      --danger-soft: #fff1f0;
+      --ok: #067647;
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+      letter-spacing: 0;
+    }
+    button, textarea, select, input { font: inherit; }
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+    .top {
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 4px solid var(--green);
+    }
+    .top-inner {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+    }
+    .mark {
+      width: 54px;
+      height: 54px;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: var(--radius);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: center;
+      background: rgba(255,255,255,0.08);
+    }
+    .title h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+    .title p {
+      margin: 5px 0 0;
+      color: #d8e5f2;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .system-state {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+      max-width: 520px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 9px;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: #e6eef7;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .badge.ok { background: rgba(6,118,71,0.22); border-color: rgba(171,239,198,0.45); }
+    .badge.bad { background: rgba(180,35,24,0.18); border-color: rgba(254,205,202,0.5); }
+
+    .workspace {
+      max-width: 1500px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 20px 32px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr) 360px;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .left, .right {
+      min-height: calc(100vh - 126px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 14px 15px;
+      border-bottom: 1px solid var(--line);
+      background: var(--soft);
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.35;
+      color: #344054;
+    }
+    .panel-body { padding: 14px 15px; }
+    .work-list {
+      display: grid;
+      gap: 8px;
+    }
+    .work-button {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: #344054;
+      padding: 10px 11px;
+      text-align: left;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    .work-button:hover, .work-button.active {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .notice {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: var(--radius);
+      border: 1px solid #f0d28a;
+      background: var(--amber-soft);
+      color: #6f4e00;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .settings { display: none; }
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      color: #475467;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    select, input, textarea {
+      width: 100%;
+      border: 1px solid #c8d1dd;
+      border-radius: var(--radius);
+      padding: 9px 10px;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea:focus, select:focus, input:focus {
+      outline: 3px solid rgba(11,111,92,0.15);
+      border-color: var(--green);
+    }
+
+    .chat {
+      min-height: calc(100vh - 126px);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
+    }
+    .chat-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+    }
+    .chat-head h2 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--navy);
+    }
+    .chat-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .doc-chip {
+      border: 1px solid #bad9d2;
+      color: var(--green);
+      background: var(--green-soft);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .messages {
+      overflow: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        repeating-linear-gradient(0deg, rgba(18,50,79,0.035) 0 1px, transparent 1px 38px);
+    }
+    .msg {
+      max-width: 86%;
+      display: grid;
+      gap: 7px;
+    }
+    .msg.user { align-self: flex-end; }
+    .msg.assistant { align-self: flex-start; }
+    .bubble {
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      white-space: pre-wrap;
+      line-height: 1.68;
+      font-size: 15px;
+      border: 1px solid var(--line);
+    }
+    .user .bubble {
+      color: #fff;
+      background: var(--navy-2);
+      border-color: var(--navy-2);
+    }
+    .assistant .bubble {
+      color: var(--text);
+      background: #fff;
+    }
+    .msg-meta {
+      color: var(--muted);
+      font-size: 12px;
+      padding: 0 2px;
+    }
+    .starter {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 4px;
+    }
+    .starter button {
+      border: 1px solid #c8d7e6;
+      border-radius: var(--radius);
+      background: var(--blue-soft);
+      color: #24466b;
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 800;
+    }
+    .starter button:hover { border-color: var(--navy-2); background: #e4eefb; }
+    .composer {
+      border-top: 1px solid var(--line);
+      background: #fff;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .composer-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 104px;
+      gap: 10px;
+      align-items: end;
+    }
+    #question {
+      min-height: 72px;
+      max-height: 180px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .send {
+      min-height: 72px;
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--green);
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .send:disabled { opacity: 0.55; cursor: not-allowed; }
+    .composer-note {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .loading {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-weight: 900;
+    }
+    .loading.visible { display: inline-flex; }
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 3px solid #b8d9d1;
+      border-top-color: var(--green);
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .right .panel-body {
+      overflow: auto;
+      display: grid;
+      gap: 12px;
+    }
+    .answer-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+      background: var(--soft);
+    }
+    .metric b {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .metric span {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .source-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      overflow: hidden;
+    }
+    .source-top {
+      padding: 9px 10px;
+      background: var(--soft);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: #475467;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .source-body {
+      padding: 10px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #344054;
+      max-height: 178px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+    .source-path {
+      color: var(--green);
+      font-weight: 900;
+      margin-bottom: 7px;
+    }
+    .empty {
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      background: #fff;
+    }
+    .guide-note {
+      border-top: 1px solid var(--line);
+      padding: 12px 15px;
+      background: #fbfcfd;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .error {
+      border: 1px solid #f0b4ae;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-radius: var(--radius);
+      padding: 12px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 1220px) {
+      .workspace { grid-template-columns: 240px minmax(0, 1fr); }
+      .right { grid-column: 1 / -1; min-height: auto; }
+      .right .panel-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .answer-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .top-inner { grid-template-columns: auto minmax(0, 1fr); }
+      .system-state { grid-column: 1 / -1; justify-content: flex-start; }
+      .workspace { grid-template-columns: 1fr; padding: 12px; }
+      .left, .chat, .right { min-height: auto; }
+      .left { order: 2; }
+      .right { order: 3; }
+      .chat { order: 1; min-height: calc(100vh - 160px); }
+      .right .panel-body { grid-template-columns: 1fr; }
+      .starter { grid-template-columns: 1fr; }
+      .answer-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .top-inner { padding: 12px; grid-template-columns: 1fr; }
+      .mark { width: 50px; height: 50px; }
+      .title h1 { font-size: 20px; }
+      .chat-head { align-items: flex-start; flex-direction: column; }
+      .composer-row { grid-template-columns: 1fr; }
+      .send { min-height: 48px; }
+      .msg { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="top-inner">
+        <div class="mark">전북<br>교육</div>
+        <div class="title">
+          <h1>학교행정업무 길라잡이 복무 문의</h1>
+          <p>전북특별자치도교육청 「학교행정업무 길라잡이」 제4편 복무를 기준으로 답변합니다.</p>
+        </div>
+        <div class="system-state" id="healthBadges"></div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="panel left">
+        <div class="panel-head"><h2>문의 분야</h2></div>
+        <div class="panel-body">
+          <div class="work-list" id="workList"></div>
+          <div class="notice">
+            안내 결과는 길라잡이 근거 확인을 돕기 위한 참고용입니다. 실제 처리 전 소속 기관의 최신 공문과 결재권자 판단을 함께 확인하세요.
+          </div>
+        </div>
+        <div class="settings">
+          <select id="modelSelect"></select>
+          <input id="customModel" />
+        </div>
+      </aside>
+
+      <main class="panel chat">
+        <div class="chat-head">
+          <div>
+            <h2>복무 문의</h2>
+            <p>휴가, 출장, 초과근무, 유연근무, 외부강의, 당직 관련 질문을 입력하세요.</p>
+          </div>
+          <div class="doc-chip">학교행정업무 길라잡이 제4편</div>
+        </div>
+
+        <section class="messages" id="messages">
+          <div class="msg assistant">
+            <div class="msg-meta">복무 챗봇</div>
+            <div class="bubble">안녕하세요. 전북특별자치도교육청 학교행정업무 길라잡이 제4편 복무 내용을 기준으로 답변합니다. 궁금한 복무 상황을 자연스럽게 입력해 주세요.</div>
+            <div class="starter" id="starter"></div>
+          </div>
+        </section>
+
+        <section class="composer">
+          <div class="composer-row">
+            <textarea id="question" placeholder="예: 가족돌봄휴가는 어떤 경우에 사용할 수 있나요?"></textarea>
+            <button class="send" id="runBtn">질문하기</button>
+          </div>
+          <div class="composer-note">
+            <span id="status">대기 중</span>
+            <span id="loading" class="loading"><span class="spinner"></span><span>근거 검색 중</span></span>
+          </div>
+        </section>
+      </main>
+
+      <aside class="panel right">
+        <div class="panel-head"><h2>답변 근거</h2></div>
+        <div class="panel-body">
+          <div class="answer-summary" id="answerSummary">
+            <div class="metric"><b>근거</b><span>-</span></div>
+            <div class="metric"><b>검토 범위</b><span>-</span></div>
+            <div class="metric"><b>응답</b><span>-</span></div>
+            <div class="metric"><b>기준</b><span>길라잡이</span></div>
+          </div>
+          <div id="sourceList" class="empty">질문을 실행하면 관련 길라잡이 근거가 여기에 표시됩니다.</div>
+        </div>
+        <div class="guide-note">답변의 문장만 보지 말고, 함께 표시되는 근거를 열어 실제 길라잡이 문맥을 확인하세요.</div>
+      </aside>
+    </div>
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const messages = $('messages');
+const runBtn = $('runBtn');
+const statusEl = $('status');
+const loadingEl = $('loading');
+
+const workItems = [
+  { name: '휴가', q: '가족돌봄휴가는 어떤 경우에 사용할 수 있나요?' },
+  { name: '모성보호', q: '임신검진휴가와 임신검진동행휴가는 어떻게 다르나요?' },
+  { name: '출산휴가', q: '출산휴가 기간과 확보해야 하는 기간을 알려주세요.' },
+  { name: '출장', q: '학교에서 출장 신청부터 실시까지 어떤 절차로 처리하나요?' },
+  { name: '초과근무', q: '학교 초과근무는 신청, 명령, 확인을 어떻게 처리하나요?' },
+  { name: '유연근무', q: '유연근무제는 신청 후 어떤 절차로 승인하고 관리하나요?' },
+  { name: '외부강의', q: '외부강의 등은 어떤 절차로 신고하거나 허가받나요?' },
+  { name: '당직', q: '학교 당직 및 비상근무는 어떤 흐름으로 운영하나요?' }
+];
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+}
+
+function fmtScore(value) {
+  if (value === null || value === undefined || Number.isNaN(Number(value))) return '-';
+  return Number(value).toFixed(4);
+}
+
+function fmtMs(value) {
+  if (value === null || value === undefined || Number.isNaN(Number(value))) return '-';
+  if (Number(value) >= 1000) return `${(Number(value) / 1000).toFixed(1)}초`;
+  return `${Math.round(Number(value))}ms`;
+}
+
+function appendMessage(role, text, meta) {
+  const node = document.createElement('div');
+  node.className = `msg ${role}`;
+  node.innerHTML = `
+    <div class="msg-meta">${escapeHtml(meta || (role === 'user' ? '질문' : '복무 챗봇'))}</div>
+    <div class="bubble">${escapeHtml(text)}</div>
+  `;
+  messages.appendChild(node);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function renderWorkButtons() {
+  $('workList').innerHTML = workItems.map((item, idx) => `<button class="work-button" type="button" data-index="${idx}">${escapeHtml(item.name)}</button>`).join('');
+  $('starter').innerHTML = workItems.slice(0, 4).map((item, idx) => `<button type="button" data-index="${idx}">${escapeHtml(item.q)}</button>`).join('');
+
+  document.querySelectorAll('[data-index]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const item = workItems[Number(button.dataset.index)];
+      $('question').value = item.q;
+      $('question').focus();
+      document.querySelectorAll('.work-button').forEach(btn => btn.classList.remove('active'));
+      if (button.classList.contains('work-button')) button.classList.add('active');
+    });
+  });
+}
+
+async function loadHealth() {
+  try {
+    const res = await fetch('/api/health');
+    const data = await res.json();
+    const env = data.env || {};
+    const ok = Boolean(env.GEMINI_API_KEY && env.SUPABASE_URL && env.COHERE_API_KEY && env.OPENROUTER_API_KEY);
+    $('healthBadges').innerHTML = `<span class="badge ${ok ? 'ok' : 'bad'}">서비스 ${ok ? '정상' : '확인 필요'}</span>`;
+  } catch {
+    $('healthBadges').innerHTML = '<span class="badge bad">서비스 확인 필요</span>';
+  }
+}
+
+async function loadModels() {
+  const select = $('modelSelect');
+  select.innerHTML = '<option>모델 불러오는 중</option>';
+  try {
+    const res = await fetch('/api/models');
+    const data = await res.json();
+    const opts = ['<optgroup label="권장 모델">'];
+    for (const m of data.recommended || []) {
+      opts.push(`<option value="${escapeHtml(m.id)}">${escapeHtml(m.name || m.id)}</option>`);
+    }
+    opts.push('</optgroup>');
+    if ((data.fetched || []).length) {
+      opts.push('<optgroup label="OpenRouter 모델">');
+      for (const m of data.fetched) {
+        if (m.id) opts.push(`<option value="${escapeHtml(m.id)}">${escapeHtml(m.name || m.id)}</option>`);
+      }
+      opts.push('</optgroup>');
+    }
+    select.innerHTML = opts.join('');
+    select.value = data.default || 'openai/gpt-4o-mini';
+  } catch {
+    select.innerHTML = '<option value="openai/gpt-4o-mini">openai/gpt-4o-mini</option>';
+  }
+}
+
+function bestResult(results) {
+  return (
+    results.find(r => r.key === 'bokmu_hierarchical_advanced' && !r.error) ||
+    results.find(r => r.key === 'bokmu_semantic_advanced' && !r.error) ||
+    results.find(r => !r.error) ||
+    results[0]
+  );
+}
+
+function renderSources(result) {
+  const sources = result?.sources || [];
+  if (!sources.length) {
+    $('sourceList').className = 'empty';
+    $('sourceList').innerHTML = '검색 근거가 없습니다.';
+    return;
+  }
+  $('sourceList').className = '';
+  $('sourceList').innerHTML = sources.map((src, idx) => {
+    const m = src.metadata || {};
+    const path = src.source_path || m.source_path || [m.article_no, m.article_title].filter(Boolean).join(' ') || `문서 ${src.id}`;
+    return `
+      <article class="source-card">
+        <div class="source-top">
+          <span>근거 ${idx + 1}</span>
+          <span>관련도 ${fmtScore(src.similarity)}</span>
+        </div>
+        <div class="source-body">
+          <div class="source-path">${escapeHtml(path)}</div>
+          ${escapeHtml(src.content_preview || src.content || '')}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function renderSummary(data, result) {
+  $('answerSummary').innerHTML = `
+    <div class="metric"><b>근거</b><span>${result?.source_count ?? 0}개</span></div>
+    <div class="metric"><b>검토 범위</b><span>제4편</span></div>
+    <div class="metric"><b>응답</b><span>${fmtMs(data.timing?.total_ms)}</span></div>
+    <div class="metric"><b>기준</b><span>길라잡이</span></div>
+  `;
+}
+
+function renderAudit(data) {
+  return data;
+}
+
+async function ask() {
+  const question = $('question').value.trim();
+  if (!question) {
+    statusEl.textContent = '질문을 입력하세요.';
+    return;
+  }
+
+  appendMessage('user', question, '질문');
+  $('question').value = '';
+  runBtn.disabled = true;
+  loadingEl.classList.add('visible');
+  statusEl.textContent = '관련 근거를 찾고 있습니다.';
+
+  const custom = $('customModel').value.trim();
+  const payload = {
+    question,
+    model: custom || $('modelSelect').value,
+    naive_top_k: 5,
+    advanced_candidate_k: 20,
+    advanced_top_k: 5,
+    temperature: 0.2,
+    max_tokens: 900
+  };
+
+  try {
+    const res = await fetch('/api/compare', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || JSON.stringify(data));
+
+    const selected = bestResult(data.results || []);
+    if (!selected || selected.error) {
+      throw new Error(selected?.error || '답변 생성에 실패했습니다.');
+    }
+    appendMessage('assistant', selected.answer || '답변이 없습니다.', '복무 챗봇');
+    renderSources(selected);
+    renderSummary(data, selected);
+    renderAudit(data);
+    statusEl.textContent = '답변 완료';
+  } catch (err) {
+    const message = err.message || String(err);
+    appendMessage('assistant', `처리 중 오류가 발생했습니다.\n\n${message}`, '오류');
+    $('sourceList').className = 'error';
+    $('sourceList').textContent = message;
+    statusEl.textContent = '오류 발생';
+  } finally {
+    runBtn.disabled = false;
+    loadingEl.classList.remove('visible');
+  }
+}
+
+runBtn.addEventListener('click', ask);
+$('question').addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) ask();
+});
+$('modelSelect').addEventListener('change', () => { $('customModel').value = ''; });
+
+renderWorkButtons();
+loadHealth();
+loadModels();
+</script>
+</body>
+</html>
