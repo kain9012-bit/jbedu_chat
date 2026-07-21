@@ -8,7 +8,7 @@ on:
 jobs:
   export:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,10 +21,12 @@ jobs:
           playwright install --with-deps chromium
       - name: Extract official member photos
         run: python .github/scripts/extract_jb_13_member_photos.py
-      - name: Upload photo archive
+      - name: Extract official regional election data
+        run: python .github/scripts/export_jb_legion_data.py
+      - name: Upload official source archive
         uses: actions/upload-artifact@v4
         with:
-          name: jb-13-member-photos
+          name: jb-13-official-data
           path: |
             output/제13대_전북특별자치도의회_의원사진.zip
             output/debug/**
