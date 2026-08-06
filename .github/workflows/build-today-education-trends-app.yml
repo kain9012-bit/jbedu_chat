@@ -6,6 +6,11 @@ on:
       - build/today-education-trends-app
     paths:
       - .github/workflows/build-today-education-trends-app.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .github/workflows/build-today-education-trends-app.yml
   workflow_dispatch:
 
 permissions:
