@@ -1,0 +1,52 @@
+name: Build Today Education Trends Android App
+
+on:
+  push:
+    branches:
+      - build/today-education-trends-app
+    paths:
+      - .github/workflows/build-today-education-trends-app.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .github/workflows/build-today-education-trends-app.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Restore source project
+        shell: bash
+        run: |
+          echo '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' | base64 -d > /tmp/today-project.tar.gz
+          tar -xzf /tmp/today-project.tar.gz
+      - name: Build APK
+        working-directory: today-education-trends-sender
+        run: gradle --no-daemon clean assembleDebug
+      - name: Package deliverables
+        run: |
+          mkdir -p deliverables
+          cp today-education-trends-sender/app/build/outputs/apk/debug/app-debug.apk deliverables/JBEdu_TodayEducationTrends_v0.1.0.apk
+          zip -r deliverables/today-education-trends-sender-source.zip today-education-trends-sender -x '*/build/*' '*/.gradle/*'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JBEdu-TodayEducationTrends-v0.1.0
+          path: deliverables/*
+          if-no-files-found: error
+          retention-days: 30
